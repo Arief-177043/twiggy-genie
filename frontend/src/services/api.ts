@@ -1,5 +1,5 @@
-import axios from 'axios'
-const base = (import.meta as any).env.VITE_API_URL ?? ''
+﻿import axios from 'axios'
+const base = (import.meta as any).env.VITE_API_URL || (location.hostname.endsWith('.vercel.app') ? 'https://twiggy-genie-api-0ct5.onrender.com' : '')
 export const api = axios.create({ baseURL: base + '/api' })
 api.interceptors.request.use(c => { c.headers.Authorization = `Bearer ${sessionStorage.token ?? ''}`; return c })
 export const errorText = (e: any): string => e.response?.data?.error ?? (typeof e.response?.data?.detail === 'string' ? e.response.data.detail : 'Request failed. Check your details and try again.')
@@ -18,3 +18,4 @@ export async function sse(path: string, on: (event: string, data: any) => void, 
     for (const p of parts) { const [e, d] = p.split('\n'); on(e.slice(7), JSON.parse(d.slice(6))) }
   }
 }
+
