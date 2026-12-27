@@ -6,6 +6,9 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB) ![FastAPI](https://img.shields.io/badge/FastAPI-009688) ![React](https://img.shields.io/badge/React-TypeScript-61DAFB) ![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-F4620C) ![Tests](https://img.shields.io/badge/backend_tests-24_passing-brightgreen)
 
+
+**Live demo:** YOUR-VERCEL-URL
+
 </div>
 
 > “Something spicy under ₹300 that arrives in 30 minutes, no peanuts, I’m vegetarian.”
@@ -159,12 +162,23 @@ Runs the 40 sample intents and reports success, violations, tool calls, latency 
 | `CORS_ORIGINS`, `MCP_HOST` | Deployed frontend origin and API hostname |
 | `VITE_API_URL` | Backend URL for a separately hosted frontend |
 
-Options: `Dockerfile` (one service), or `render.yaml` plus Vercel for `frontend/`. **Not deployed yet.**
+Options: `Dockerfile` (one service), or `render.yaml` plus Vercel for `frontend/`. The web app is deployed on **Vercel**.
 
-## ⚠️ Known limitations
+## 🌟 Extra features, mapped to the brief
 
-- Order status is simulated from elapsed time.
-- ETA assumes 3 min per km (city centre without an address). Tax 5% and delivery ₹40 are assumed.
-- Chat limits are read from common phrasings. Allergens are saved; budget and time last until ordering, **Remove limit** or a profile save.
-- Anyone holding a group-order link can add dishes for 1 hour.
-- Voice depends on browser support. The dataset has no dish images.
+| Brief item | What Twiggy Genie does |
+|---|---|
+| **G1** Streaming and tool trace | Replies stream in, with each tool step shown in plain words |
+| **G2** Preference memory | “Order my usual” in chat and a one-tap “Your usual” card |
+| **G3** Live tracking in chat | SSE status updates (simulated lifecycle) appear in the conversation |
+| **Bonus:** voice | Speak your order and hear replies, in supported browsers |
+| **Bonus:** Hinglish | Ask in Hinglish, for example “400 ke andar kuch teekha” |
+| **Bonus:** group orders | Friends add dishes from a shared link (valid 1 hour); only the host places the order |
+| **Bonus:** time of day | Chat suggestions change for breakfast, lunch, snacks and dinner |
+
+**Also included**
+
+- **Genie Shield:** shows which dishes were hidden for your diet or allergies, and why.
+- **Budget meter and chat limits:** see how much budget is used, and remove a budget or time limit set in chat.
+- **Smart menus:** dish search, sorting, veg marks and spice levels.
+- **Clear pricing:** subtotal, 5% tax, ₹40 delivery and an ETA of prep time plus 3 min per km (assumed rates).
